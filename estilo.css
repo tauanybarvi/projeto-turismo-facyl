@@ -1,0 +1,234 @@
+body {
+    background-image: url('https://images.unsplash.com/photo-1507525428034-b723cf961d3e?ixlib=rb-1.2.1&auto=format&fit=crop&w=1353&q=80');
+    background-size: cover;
+    background-position: center;
+    background-attachment: fixed;
+    font-family: 'Segoe UI', sans-serif;
+    margin: 0;
+    display: flex;
+    flex-direction: column; /* ISSO FAZ FICAR UM EMBAIXO DO OUTRO */
+    align-items: center; /* CENTRALIZA TUDO NA HORIZONTAL */
+    min-height: 100vh;
+}
+
+/* Criamos essa classe para garantir que o login ocupe a tela inteira antes de rolar */
+.secao-login {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    width: 100%;
+    height: 100vh; /* Faz a parte do login ocupar a tela toda ao abrir */
+}
+form {
+    background: rgba(255, 255, 255, 0.85); /* Branco com 85% de transparência */
+    padding: 40px;
+    border-radius: 20px;
+    box-shadow: 0 8px 32px 0 rgba(31, 38, 135, 0.37); /* Sombra suave */
+    backdrop-filter: blur(5px); /* Efeito de vidro embaçado */
+    width: 350px;
+    border: 1px solid rgba(255, 255, 255, 0.18);
+}
+
+h1 {
+    color: #005f56;
+    text-align: center;
+    margin-bottom: 20px;
+    font-size: 24px;
+}
+
+input {
+    width: 100%;
+    padding: 12px;
+    margin: 8px 0 20px 0;
+    border: 1px solid #ddd;
+    border-radius: 8px;
+    background: #f9f9f9;
+}
+
+button {
+    background: linear-gradient(45deg, #3db163, #ff9100); /* Degradê bonitão */
+    color: white;
+    border: none;
+    padding: 15px;
+    width: 100%;
+    border-radius: 8px;
+    cursor: pointer;
+    font-size: 16px;
+    font-weight: bold;
+    transition: transform 0.2s; /* Efeito de apertar o botão */
+}
+
+button:hover {
+    transform: scale(1.02); /* O botão cresce um pouquinho quando passa o mouse */
+}
+.titulo-secao {
+    color: white;
+    text-shadow: 2px 2px 4px rgba(0,0,0,0.5);
+    margin-top: 50px;
+    text-align: center;
+    font-size: 32px;
+}
+
+.container-pacotes {
+    display: flex;
+    justify-content: center;
+    gap: 20px;
+    padding: 40px;
+    flex-wrap: wrap; /* Faz os cards descerem se a tela for pequena */
+}
+
+.card {
+    background: white;
+    border-radius: 15px;
+    overflow: hidden; /* Corta a imagem nas bordas arredondadas */
+    width: 280px;
+    box-shadow: 0 10px 20px rgba(0,0,0,0.2);
+    transition: transform 0.3s ease;
+}
+
+.card:hover {
+    transform: translateY(-10px); /* O card sobe 10 pixels */
+}
+
+.card img {
+    width: 100%;
+    height: 180px;
+    object-fit: cover; /* Faz a foto preencher o espaço sem distorcer */
+}
+
+.info {
+    padding: 20px;
+    text-align: center;
+}
+
+.info h3 {
+    margin: 0;
+    color: #333;
+}
+
+.info p {
+    color: #666;
+    font-size: 14px;
+}
+
+.preco {
+    display: block;
+    font-size: 24px;
+    color: #2e7d32; /* Verde cor de dinheiro */
+    font-weight: bold;
+    margin: 15px 0;
+}
+
+.btn-comprar {
+    background-color: #007bff;
+    color: white;
+    border: none;
+    padding: 10px 20px;
+    border-radius: 25px;
+    cursor: pointer;
+    font-weight: bold;
+    transition: 0.3s;
+}
+
+.btn-comprar:hover {
+    background-color: #310749;
+    box-shadow: 0 5px 15px rgba(0,123,255,0.4);
+}
+.navbar {
+    width: 100%;
+    background-color: rgba(0, 0, 0, 0.8);
+    padding: 15px 50px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    position: fixed;
+    top: 0;
+    z-index: 1000;
+}
+
+.logo { color: white; font-size: 24px; font-weight: bold; }
+
+.nav-links { list-style: none; display: flex; gap: 20px; }
+
+.nav-links a { color: white; text-decoration: none; }
+
+.rodape {
+    width: 100%;
+    background-color: #333;
+    color: white;
+    text-align: center;
+    padding: 30px 0;
+    margin-top: 50px;
+}
+.diferenciais {
+    display: flex;
+    justify-content: space-around;
+    padding: 60px 10%;
+    background: white;
+    text-align: center;
+}
+.item-foco span { font-size: 40px; }
+.item-foco h4 { margin: 10px 0; color: #333; }
+.item-foco p { color: #777; font-size: 14px; }
+/* Isso garante que o login ocupe o topo sozinho */
+.secao-login {
+    width: 100%;
+    min-height: 80vh; /* Ocupa quase a tela toda de altura */
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+}
+
+/* Isso garante que os diferenciais comecem em uma nova linha */
+.diferenciais {
+    display: flex;
+    width: 100%; /* Ocupa a largura total do seu monitor */
+    clear: both; /* Limpa qualquer coisa que queira ficar do lado */
+    justify-content: space-around;
+    padding: 60px 0;
+    background-color: #f9f9f9; /* Uma corzinha diferente para separar visualmente */
+}
+.item-foco {
+    max-width: 300px; /* Limita a largura de cada item (Preço, Seguro, Suporte) */
+    margin: 0 20px;
+}
+.depoimentos { padding: 60px 0; text-align: center; background: #fff; }
+.caixa-depoimentos { display: flex; justify-content: center; gap: 30px; margin-top: 20px; }
+.card-depoimento { background: #f1f1f1; padding: 20px; border-radius: 10px; max-width: 300px; font-style: italic; }
+.card-depoimento span { display: block; margin-top: 10px; font-weight: bold; color: #ff5722; }
+.newsletter {
+    clear: both;          /* Isso obriga ela a descer e não ficar do lado de nada */
+    width: 100%;          /* Faz ela ocupar a largura inteira do monitor */
+    display: block;       /* Garante que ela se comporte como um bloco pesado */
+    background: #ff5722;
+    color: white;
+    padding: 60px 0;      /* Dá um espaço legal em cima e embaixo */
+    text-align: center;
+    margin-top: 50px;     /* Empurra ela para longe dos pacotes */
+}
+
+/* Para os itens dentro dela não ficarem grudados na borda */
+.newsletter h3 {
+    margin-bottom: 20px;
+    font-size: 28px;
+}
+.container-pacotes {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 20px;
+    padding: 50px 20px;
+    width: 100%;
+    clear: both; /* Garante que ninguém suba para o lado dela */
+}
+
+.newsletter {
+    width: 100%;
+    clear: both; /* FORÇA a newsletter a ir para baixo de tudo */
+    background-color: #ff5722;
+    padding: 60px 0;
+    text-align: center;
+    display: block;
+    position: relative; /* Garante que ela siga o fluxo normal */
+}

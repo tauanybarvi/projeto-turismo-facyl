@@ -1,0 +1,178 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+   <title>MundoTur | Sua Próxima Aventura</title>
+    <link rel="stylesheet" href="estilo.css">
+</head>
+<body>
+    <nav class="navbar">
+    <div class="logo">MundoTur ✈️</div>
+    <ul class="nav-links">
+        <li><a href="#">Home</a></li>
+        <li><a href="#">Pacotes</a></li>
+        <li><a href="#">Sobre</a></li>
+        <li><a href="#">Contato</a></li>
+    </ul>
+</nav>
+    <section class="secao-login">
+        <div id="caixa-login">
+            <form id="form-entrar">
+                <h1>Entrar no Sistema</h1>
+                <input type="email" id="login-email" placeholder="Seu e-mail" required>
+                <input type="password" id="login-senha" placeholder="Sua senha" required>
+                <button type="submit">Entrar</button>
+                <p>Não tem conta? <a href="#" id="ir-para-cadastro">Criar uma agora</a></p>
+            </form>
+        </div>
+</section>
+        <section class="diferenciais">
+    <div class="item-foco">
+        <span>⭐</span>
+        <h4>Melhores Preços</h4>
+        <p>Garantimos o menor valor do mercado.</p>
+    </div>
+    <div class="item-foco">
+        <span>🛡️</span>
+        <h4>Seguro Viagem</h4>
+        <p>Sua tranquilidade em primeiro lugar.</p>
+    </div>
+    <div class="item-foco">
+        <span>🎧</span>
+        <h4>Suporte 24h</h4>
+        <p>Estamos com você em qualquer fuso horário.</p>
+    </div>
+ <section class="depoimentos">
+    <h2>O que nossos viajantes dizem ✈️</h2>
+    <div class="caixa-depoimentos">
+        <div class="card-depoimento">
+            <p>"A viagem para as Maldivas foi um sonho! Tudo organizado e suporte impecável."</p>
+            <span>- Maria Oliveira</span>
+        </div>
+        <div class="card-depoimento">
+            <p>"Melhor preço que encontrei para Gramado. Super recomendo a MundoTur!"</p>
+            <span>- João Pedro</span>
+        </div>
+    </div>
+</section>   
+</section>
+        <div id="caixa-cadastro" style="display: none;">
+            <form id="form-cadastrar">
+                <h1>Criar sua Conta</h1>
+                <input type="text" id="cad-nome" placeholder="Nome Completo" required>
+                <input type="email" id="cad-email" placeholder="E-mail" required>
+                <input type="text" id="cad-cpf" placeholder="CPF (000.000.000-00)">
+                <input type="password" id="cad-senha" placeholder="Crie uma senha" required>
+                <button type="submit">Finalizar Cadastro</button>
+                <p>Já é de casa? <a href="#" id="ir-para-login">Fazer Login</a></p>
+            </form>
+        </div>
+    </section>
+
+    <h2 class="titulo-secao">Pacotes Promocionais 🌴</h2>
+    <div class="container-pacotes">
+        <div class="card">
+            <img src="https://images.unsplash.com/photo-1502602898657-3e91760cbb34?w=500">
+            <div class="info">
+                <h3>Paris, França</h3>
+                <span class="preco">R$ 5.490</span>
+                <button type="button" class="btn-comprar">Ver Detalhes</button>
+            </div>
+        </div>
+        <div class="card">
+    <img src="https://images.unsplash.com/photo-1514282401047-d79a71a590e8?w=500" alt="Maldivas">
+    <div class="info">
+        <h3>Ilhas Maldivas</h3>
+        <p>Resort All-Inclusive e águas cristalinas</p>
+        <span class="preco">R$ 12.200</span>
+        <button type="button" class="btn-comprar">Ver Detalhes</button>
+    </div>
+</div>
+
+<div class="card">
+    <img src="https://images.unsplash.com/photo-1483729558449-99ef09a8c325?w=500" alt="Rio de Janeiro">
+    <div class="info">
+        <h3>Rio de Janeiro, Brasil</h3>
+        <p>Cristo Redentor e praias icônicas</p>
+        <span class="preco">R$ 2.500</span>
+        <button type="button" class="btn-comprar">Ver Detalhes</button>
+   </div> </div> </div> <section class="newsletter">
+    <h3>Receba ofertas exclusivas no seu e-mail!</h3>
+    <div class="input-news">
+        <input type="email" placeholder="Seu e-mail">
+        <button type="button">Assinar</button>
+    </div>
+</section>
+</footer>
+<a href="https://wa.me/seunumeroaqui" class="btn-whatsapp" target="_blank">
+    <img src="https://upload.wikimedia.org/wikipedia/commons/6/6b/WhatsApp.svg" width="50" alt="WhatsApp">
+</a>
+    <script>
+    // --- 1. PEÇAS DO QUEBRA-CABEÇA ---
+    const caixaLogin = document.getElementById('caixa-login');
+    const caixaCadastro = document.getElementById('caixa-cadastro');
+    const secaoPrincipal = document.querySelector('.secao-login');
+
+    // --- 2. TROCAR ENTRE LOGIN E CADASTRO ---
+    document.getElementById('ir-para-cadastro').onclick = (e) => {
+        e.preventDefault();
+        caixaLogin.style.display = 'none';
+        caixaCadastro.style.display = 'block';
+    };
+
+    document.getElementById('ir-para-login').onclick = (e) => {
+        e.preventDefault();
+        caixaCadastro.style.display = 'none';
+        caixaLogin.style.display = 'block';
+    };
+
+    // --- 3. SALVAR O CADASTRO (AÇÃO DE CRIAR CONTA) ---
+    document.getElementById('form-cadastrar').onsubmit = (e) => {
+        e.preventDefault();
+        
+        // Pega os valores que você digitou no cadastro
+        const emailNovo = document.getElementById('cad-email').value;
+        const senhaNova = document.getElementById('cad-senha').value;
+        
+        // SALVA DE VERDADE NO NAVEGADOR
+        localStorage.setItem('usuario_salvo', emailNovo);
+        localStorage.setItem('senha_salva', senhaNova);
+        
+        alert('Conta criada com sucesso! Agora faça o login.');
+        
+        // Limpa o formulário e volta para a tela de login
+        e.target.reset();
+        document.getElementById('ir-para-login').click();
+    };
+
+    // --- 4. ENTRAR NO SISTEMA (CONFERIR SE OS DADOS BATEM) ---
+    document.getElementById('form-entrar').onsubmit = (e) => {
+        e.preventDefault();
+
+        // O que você acabou de digitar para entrar
+        const emailLogin = document.getElementById('login-email').value;
+        const senhaLogin = document.getElementById('login-senha').value;
+
+        // O que está guardado na memória (LocalStorage)
+        const emailNoSistema = localStorage.getItem('usuario_salvo');
+        const senhaNoSistema = localStorage.getItem('senha_salva');
+
+        // A HORA DA VERDADE: Comparar os dois
+        if (emailLogin === emailNoSistema && senhaLogin === senhaNoSistema) {
+            alert('Acesso Permitido! Bem-vindo ao MundoTur.');
+            secaoPrincipal.innerHTML = `<h1 style="color:white; font-size:40px;">Olá, ${emailLogin}! <br> Partiu viajar? ✈️</h1>`;
+        } else {
+            alert('Erro: E-mail ou senha não conferem. Verifique se você já criou a conta!');
+        }
+    };
+
+    // --- 5. BOTÕES DOS PACOTES ---
+    document.querySelectorAll('.btn-comprar').forEach(btn => {
+        btn.onclick = () => {
+            const destino = btn.parentElement.querySelector('h3').innerText;
+            alert('Destino selecionado: ' + destino + '. Faça login para reservar!');
+        };
+    });
+</script>
+</body>
+</html>
